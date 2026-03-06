@@ -6,9 +6,8 @@ import About from "../components/About";
 import AboutMe from "../components/About";
 import SkillsSection from "../components/SkillSection";
 import ProjectsSection from "../components/ProjectSection";
-import Contact from "./Contact";
 import ContactSection from "../components/Contact";
-
+import "../App.css";
 const Home = () => {
   const typedRef = useRef(null);
   const typedInstance = useRef(null);
@@ -56,19 +55,14 @@ const Home = () => {
           </p>
 
           <div className="flex flex-wrap gap-4">
-            <Link
-            to="/portfolio"
-              className="bg-[#9c97f1] px-6 py-3 rounded-full text-sm font-semibold hover:bg-violet-500 transition"
-            >
-              View Work
-            </Link>
+            
 
-            <Link
-              to="/contact"
+            <a
+            href="#contact"
               className="border border-violet-600 px-6 py-3 rounded-full text-sm font-semibold hover:bg-violet-500 transition"
             >
               Hire Me
-            </Link>
+            </a>
           </div>
         </div>
 

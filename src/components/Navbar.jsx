@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { RiMenuAddLine, RiCloseLine } from "react-icons/ri";
+import { Link } from "react-router-dom";
 
 const navItems = [
   { id: 1, label: "Home", sectionId: "home" },
@@ -28,7 +29,9 @@ const Navbar = () => {
       >
         <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-around">
           {/* Logo */}
-          <h2 className="text-2xl font-bold text-amber-300">YounisTech</h2>
+          <a
+          href="#home" 
+          className="text-2xl font-bold text-amber-300">YounisTech</a>
 
           {/* Desktop Menu */}
           <ul className="hidden lg:flex gap-8 text-sm font-medium">

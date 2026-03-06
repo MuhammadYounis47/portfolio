@@ -1,7 +1,14 @@
 // AboutMe.jsx
 import React from 'react';
+import CountUp from "react-countup";
+import { useInView } from "react-intersection-observer";
+
 
 export default function AboutMe() {
+  const { ref, inView } = useInView({
+  triggerOnce: true,
+  threshold: 0.5,
+});
   return (
     <section id='about'>   
        <div className="min-h-screen bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950 font-outfit text-white relative overflow-hidden">
@@ -151,7 +158,11 @@ export default function AboutMe() {
 
                 {/* Buttons */}
                 <div className="flex flex-wrap gap-4">
-                  <button className="group relative inline-flex items-center gap-3 px-8 py-4 bg-gradient-to-r from-primary-600 to-purple-600 rounded-xl font-semibold text-white shadow-lg shadow-primary-500/25 hover:shadow-primary-500/40 hover:scale-105 transition-all duration-300 overflow-hidden">
+                  <a 
+                  href="/youniscv.pdf"
+                      download="Muhammad_Younis_MERN_Developer_CV.pdf"
+                  className="group relative inline-flex items-center gap-3 px-8 py-4 bg-gradient-to-r from-primary-600 to-purple-600 rounded-xl font-semibold text-white shadow-lg shadow-primary-500/25 hover:shadow-primary-500/40 hover:scale-105 transition-all duration-300 overflow-hidden">
+                   
                     <span className="absolute inset-0 bg-gradient-to-r from-primary-500 to-purple-500 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
                     <svg
                       className="relative w-5 h-5 group-hover:animate-bounce"
@@ -167,9 +178,11 @@ export default function AboutMe() {
                       />
                     </svg>
                     <span>Download CV</span>
-                  </button>
+                  </a>
 
-                  <button className="group inline-flex items-center gap-3 px-8 py-4 bg-slate-800/50 border border-slate-700 rounded-xl font-semibold text-white hover:bg-slate-800 hover:border-primary-500/50 hover:scale-105 transition-all duration-300">
+                  <a 
+                  href='#contact'
+                  className="group inline-flex items-center gap-3 px-8 py-4 bg-slate-800/50 border border-slate-700 rounded-xl font-semibold text-white hover:bg-slate-800 hover:border-primary-500/50 hover:scale-105 transition-all duration-300">
                     <svg
                       className="w-5 h-5 text-primary-400 group-hover:rotate-12 transition-transform"
                       fill="none"
@@ -184,31 +197,41 @@ export default function AboutMe() {
                       />
                     </svg>
                     Let's Talk
-                  </button>
+                  </a>
                 </div>
               </div>
             </div>
           </div>
 
           {/* Stats bar */}
-          <div className="mt-10 grid grid-cols-2 sm:grid-cols-4 gap-5">
-            {[
-              { value: '5+', label: 'Years Experience', gradient: 'from-primary-400 to-purple-400' },
-              { value: '50+', label: 'Projects Completed', gradient: 'from-blue-400 to-cyan-400' },
-              { value: '30+', label: 'Happy Clients', gradient: 'from-pink-400 to-rose-400' },
-              { value: '100%', label: 'Client Satisfaction', gradient: 'from-emerald-400 to-teal-400' },
-            ].map((stat, i) => (
-              <div
-                key={i}
-                className="bg-slate-900/50 backdrop-blur-sm rounded-2xl border border-slate-800/50 p-6 text-center hover:border-primary-500/30 transition-colors"
-              >
-                <div className={`text-3xl font-bold bg-gradient-to-r ${stat.gradient} bg-clip-text text-transparent`}>
-                  {stat.value}
-                </div>
-                <div className="text-slate-500 text-sm mt-2">{stat.label}</div>
-              </div>
-            ))}
-          </div>
+          <div ref={ref} className="mt-10 grid grid-cols-2 sm:grid-cols-4 gap-5">
+  {[
+    { value: 2, suffix: "+", label: "Years Experience", gradient: "from-primary-400 to-purple-400" },
+    { value: 5, suffix: "+", label: "Projects Completed", gradient: "from-blue-400 to-cyan-400" },
+    { value: 12, suffix: "+", label: "Happy Clients", gradient: "from-pink-400 to-rose-400" },
+    { value: 100, suffix: "%", label: "Client Satisfaction", gradient: "from-emerald-400 to-teal-400" },
+  ].map((stat, i) => (
+    <div
+      key={i}
+      className="bg-slate-900/50 backdrop-blur-sm rounded-2xl border border-slate-800/50 p-6 text-center hover:border-primary-500/30 transition-colors"
+    >
+      <div
+        className={`text-3xl font-bold bg-gradient-to-r ${stat.gradient} bg-clip-text text-transparent`}
+      >
+        {inView && (
+          <CountUp
+            start={0}
+            end={stat.value}
+            duration={2}
+            suffix={stat.suffix}
+          />
+        )}
+      </div>
+
+      <div className="text-slate-500 text-sm mt-2">{stat.label}</div>
+    </div>
+  ))}
+</div>
         </div>
       </main>
     </div>

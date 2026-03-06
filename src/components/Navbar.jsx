@@ -36,7 +36,7 @@ const Navbar = () => {
               <li key={item.id}>
                 <button
                   onClick={() => scrollToSection(item.sectionId)}
-                  className="hover:text-amber-300 transition"
+                  className="hover:text-amber-300 transition text-xl"
                 >
                   {item.label}
                 </button>

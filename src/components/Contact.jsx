@@ -1,6 +1,6 @@
 // ContactSection.jsx
 import React, { useState } from "react";
-
+import toast from "react-hot-toast";
 const defaultConfig = {
   small_heading: "Get In Touch",
   main_heading: "Let's Work Together",
@@ -46,15 +46,31 @@ export default function ContactSection() {
     return Object.keys(newErrors).length === 0;
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async(e)=>{
     e.preventDefault();
-    if (validateForm()) {
-      console.log("Form submitted:", formData);
-      setIsSubmitted(true);
-      setFormData({ fullName: "", email: "", subject: "", message: "" });
-      setTimeout(() => setIsSubmitted(false), 4000);
+    if(validateForm()){
+      try{
+        const response = await fetch('http://localhost:5000/contact',{
+          method:'POST',
+          headers:{
+            "Content-Type":"application/json"
+          },
+          body:JSON.stringify(formData)
+        });
+        const data = await response.json();
+        if(data.success){
+          setIsSubmitted(true);
+          setFormData({fullName:'',email:'',subject:'',message:''});
+          setTimeout(()=>setIsSubmitted(false),4000);
+        }else{
+           toast.error(data.message || "Message could not be sent, try again later");
+        }
+      }catch(error){
+        console.error(error);
+          toast.error("Server error, try again later");
+      }
     }
-  };
+  }
 
   const {
     background_color,
@@ -181,7 +197,7 @@ export default function ContactSection() {
                   Connect With Me
                 </h4>
                 <SocialLink
-                  href="https://github.com"
+                  href="https://github.com/MuhammadYounis47"
                   label="GitHub"
                   icon={
                     <svg className="w-5 h-5" style={{ color: primary_action }} fill="currentColor" viewBox="0 0 24 24">
@@ -190,7 +206,7 @@ export default function ContactSection() {
                   }
                 />
                 <SocialLink
-                  href="https://linkedin.com"
+                  href="https://www.linkedin.com/in/muhammad-younis-22925b295/"
                   label="LinkedIn"
                   icon={
                     <svg className="w-5 h-5" style={{ color: primary_action }} fill="currentColor" viewBox="0 0 24 24">
